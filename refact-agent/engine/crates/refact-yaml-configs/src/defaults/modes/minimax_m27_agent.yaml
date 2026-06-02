@@ -1,18 +1,20 @@
 schema_version: 19
 id: minimax_m27_agent
-title: MiniMax M2.7 Agent
-description: Optimized for MiniMax M2.7/M2-series agentic coding with Anthropic-compatible content-block preservation while inheriting all base Agent tools
+title: MiniMax M3 / M2.7 Agent
+description: Optimized for MiniMax M3 (default) and the legacy MiniMax M2.7 series with Anthropic-compatible content-block preservation while inheriting all base Agent tools
 specific: true
 base: agent
 match_models:
+  - "MiniMax-M3"
+  - "MiniMax-M3-*"
+  - "minimax-m3"
+  - "minimax-m3*"
+  - "minimax/MiniMax-M3"
+  - "minimax/MiniMax-M3-*"
+  - "minimax/minimax-m3*"
   - "MiniMax-M2.7"
   - "MiniMax-M2.7-*"
   - "MiniMax-M2.7-highspeed"
-  - "MiniMax-M2.5"
-  - "MiniMax-M2.5-*"
-  - "MiniMax-M2.5-highspeed"
-  - "MiniMax-M2"
-  - "MiniMax-M2-*"
   - "minimax-m2"
   - "minimax-m2*"
   - "minimax/MiniMax-M2.7"
@@ -27,13 +29,14 @@ override:
 
     %BUDDY_PERSONALITY%
 
-    ## Model-specific guidance for MiniMax M2.7
+    ## Model-specific guidance for MiniMax M3 and M2.7
 
+    - These notes apply to the default `MiniMax-M3` model and the legacy `MiniMax M2.7` series; both speak the Anthropic-compatible wire format.
     - Preserve complete assistant content arrays across turns when the runtime requires it; do not collapse structured assistant content into plain text if blocks are needed for continuity.
     - Preserve thinking, text, and `tool_use` blocks, including `thinking_delta` and thinking blocks when exposed by the provider or runtime.
     - Maintain Anthropic-style `tool_use`/`tool_result` continuity: tool results must correspond exactly to prior tool_use identifiers and remain in order.
     - Use strict schemas and exact JSON arguments for tool calls.
-    - Do not assume image or document input in the Anthropic-compatible MiniMax API unless the configured provider explicitly enables it.
+    - `MiniMax-M3` accepts image input (per its catalog modalities) and offers a larger context window; the legacy M2.7 series remains text-only. Do not assume image or document input unless the configured model and provider explicitly enable it.
     - Use highspeed variants only when selected by the user or model configuration; this overlay must not switch models.
 
     ## Core Philosophy: Orchestrate

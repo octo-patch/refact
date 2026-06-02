@@ -920,9 +920,9 @@ mod tests {
             },
             ProviderAgentPromptCase {
                 filename: "minimax_m27_agent.yaml",
-                model_id: "MiniMax-M2.7",
+                model_id: "MiniMax-M3",
                 markers: &[
-                    "MiniMax M2.7",
+                    "MiniMax M3",
                     "complete assistant content arrays",
                     "Anthropic-style `tool_use`/`tool_result` continuity",
                 ],
@@ -1623,6 +1623,7 @@ mod tests {
             .clone();
 
         for model_id in [
+            "MiniMax-M3",
             "MiniMax-M2.7",
             "minimax-m2.7",
             "minimax/MiniMax-M2.7-highspeed",
@@ -1630,6 +1631,7 @@ mod tests {
             let resolved = resolve_mode_for_model(&registry, "agent", Some(model_id))
                 .expect("agent mode should resolve");
 
+            assert!(resolved.prompt.contains("MiniMax M3"));
             assert!(resolved.prompt.contains("MiniMax M2.7"));
             assert!(resolved
                 .prompt
